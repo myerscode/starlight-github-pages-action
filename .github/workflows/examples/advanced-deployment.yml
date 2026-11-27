@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: myerscode/starlight-github-pages-action@main
+      - uses: myerscode/starlight-github-pages-action@v1
         id: deployment
         with:
           site-title: "My Project Documentation"

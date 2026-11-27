@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: myerscode/starlight-github-pages-action@main
+      - uses: myerscode/starlight-github-pages-action@v1
         id: deployment
         with:
           site-title: "My Documentation"
@@ -154,7 +154,7 @@ Place images and other assets in your content directory. They'll be copied to `p
 ## Advanced Example
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Project Documentation"
     site-description: "Comprehensive guide for My Project"

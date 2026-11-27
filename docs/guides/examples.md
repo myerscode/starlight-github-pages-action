@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: myerscode/starlight-github-pages-action@main
+      - uses: myerscode/starlight-github-pages-action@v1
         id: deployment
         with:
           site-title: "My Project Documentation"
@@ -60,7 +60,7 @@ on:
 Define sidebar navigation using YAML:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     sidebar: |
@@ -85,7 +85,7 @@ The changelog page (when enabled) is appended to the end of the sidebar automati
 Or using JSON if you prefer:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     sidebar: |
@@ -102,7 +102,7 @@ Or using JSON if you prefer:
 Use `autogenerate` to build a group from every page in a directory, ordered by `sidebar.order` frontmatter. Mix it with explicit entries as needed:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     sidebar: |
@@ -126,7 +126,7 @@ Use `autogenerate` to build a group from every page in a directory, ordered by `
 Serve the site from your own domain instead of `<user>.github.io/<repo>`. Configure the domain and DNS in **Settings** > **Pages** first (see [Custom Domains](../setup/#custom-domains)), then optionally pin it in the workflow:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     custom-domain: "docs.example.com"
@@ -139,7 +139,7 @@ The site is built for the domain root, and canonical URLs and sitemaps use the c
 Add social icons to the header:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     social: |
@@ -169,7 +169,7 @@ docs/
 These are auto-detected — no extra configuration needed. Or specify explicitly:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Project"
     logo: "assets/logo.png"
@@ -181,7 +181,7 @@ These are auto-detected — no extra configuration needed. Or specify explicitly
 Switch the theme's palette with a single input — eight presets, each covering light and dark mode:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     palette: "green"   # yeti (default) | black | blue | green | orange | purple | red | yellow
@@ -193,18 +193,18 @@ Rendered as a styled release-history page at `/changelog/` and linked from the s
 
 ```yaml
 # Auto (default) — picks up CHANGELOG.md from repo root
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
 
 # Disabled
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     changelog: "false"
 
 # Custom path
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     changelog: "docs/HISTORY.md"
@@ -215,7 +215,7 @@ Rendered as a styled release-history page at `/changelog/` and linked from the s
 Add navigation links to the header, with icons:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     header-links: |
@@ -230,7 +230,7 @@ Add navigation links to the header, with icons:
 Add a "copy as Markdown" button and AI chat links to the page footer:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Docs"
     page-actions: |
