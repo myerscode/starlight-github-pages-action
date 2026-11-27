@@ -24,5 +24,6 @@ jobs:
     with:
       version: ${{ github.event.inputs.version }}
       scheme: semver
+      move-major-tag: true
     secrets:
       PAT: ${{ secrets.PAT }}
