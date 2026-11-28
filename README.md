@@ -20,11 +20,12 @@ In your repository settings:
 1. Go to **Settings** → **Pages**
 2. Set **Source** to "GitHub Actions"
 
-> **Note:** This manual step is optional. As long as your workflow has the
-> permissions shown in [step 2](#2-create-workflow), the action enables Pages
-> for you on the first run. Enabling it here manually is only needed if your
-> org blocks workflows from turning Pages on. If Pages can't be enabled either
-> way, the action stops early with a message explaining exactly what to fix.
+> **Note:** Do this once per repository. The action asks GitHub to enable Pages
+> on the first run, but the workflow's `GITHUB_TOKEN` is normally not allowed to
+> create a Pages site ("Resource not accessible by integration"), so on a repo
+> without Pages the run stops early with a message explaining what to fix.
+> Enabling it yourself (or with `gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow`)
+> avoids that.
 
 ### 2. Create Workflow
 
@@ -138,7 +139,7 @@ Your content here...
 ```
 
 Supported fields:
-- `title` — page title (auto-generated from filename if not provided)
+- `title` — page title (if not provided, taken from the file's leading `# Heading`, else the filename)
 - `description` — page description for SEO
 - `sidebar.order` — order in navigation (lower numbers first)
 - `sidebar.label` — custom label in navigation
@@ -194,11 +195,9 @@ For a custom domain, configure it in **Settings → Pages** and (optionally) pin
     id-token: write
   ```
 
-With those permissions the action enables GitHub Pages for you on the first run
-and deploys the site. Enabling Pages manually in repo settings (Settings → Pages
-→ Source: "GitHub Actions") is optional — it does not remove the need for any of
-the permissions above, and is only useful if your org blocks workflows from
-enabling Pages.
+With those permissions the action deploys the site. Enable Pages once in repo
+settings first (Settings → Pages → Source: "GitHub Actions"); the workflow token
+usually cannot create the Pages site itself.
 
 ## Troubleshooting
 
