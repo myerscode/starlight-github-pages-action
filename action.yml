@@ -97,7 +97,9 @@ runs:
         echo "❌ Could not configure GitHub Pages for this repository."
         echo ""
         echo "This action tried to enable Pages automatically but the request"
-        echo "did not succeed. The two common causes are:"
+        echo "did not succeed. The workflow token usually cannot create a Pages"
+        echo "site, so the usual fix is to enable it once (see cause 2). The"
+        echo "two common causes are:"
         echo ""
         echo "  1. Missing permissions. The workflow token needs:"
         echo "       permissions:"
@@ -221,6 +223,7 @@ runs:
           target_dir="src/content/docs/$(dirname "$rel_path")"
           mkdir -p "$target_dir"
           cp "$file" "$target_dir/"
+          "$ACTION_PATH/scripts/ensure-title.sh" "$target_dir/$(basename "$file")"
         done
 
         # Copy non-markdown assets to public/assets

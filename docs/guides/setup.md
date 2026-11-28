@@ -13,7 +13,7 @@ description: "How to set up the Starlight GitHub Pages Action in your repository
 1. Go to your repository **Settings** > **Pages**
 2. Set **Source** to "GitHub Actions"
 
-This tells GitHub to deploy from workflow artifacts rather than a branch. (If your workflow has the permissions shown below, the action can enable Pages for you on the first run — this step is only required when your organisation blocks workflows from doing so.)
+This tells GitHub to deploy from workflow artifacts rather than a branch. Do this once per repository: the workflow token normally cannot create the Pages site itself. From a terminal: `gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow`.
 
 ## Create the Workflow
 
@@ -88,7 +88,7 @@ Your content here...
 
 Supported fields:
 
-- `title` — page title (auto-generated from filename if omitted)
+- `title` — page title (if omitted, taken from the file's leading `# Heading`, else the filename)
 - `description` — page description for SEO
 - `sidebar.order` — position in navigation (lower numbers first)
 - `sidebar.label` — custom label shown in the sidebar
