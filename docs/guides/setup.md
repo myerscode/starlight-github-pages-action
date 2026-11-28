@@ -45,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: myerscode/starlight-github-pages-action@main
+      - uses: myerscode/starlight-github-pages-action@v1
         id: deployment
         with:
           site-title: "My Documentation"
@@ -106,7 +106,7 @@ The base path and site URL are read from your Pages settings at build time, so n
 To pin the domain explicitly instead of relying on detection, pass the [`custom-domain`](../configuration/#custom-domain) input:
 
 ```yaml
-- uses: myerscode/starlight-github-pages-action@main
+- uses: myerscode/starlight-github-pages-action@v1
   with:
     site-title: "My Documentation"
     custom-domain: "docs.example.com"

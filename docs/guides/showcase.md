@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: myerscode/starlight-github-pages-action@main
+      - uses: myerscode/starlight-github-pages-action@v1
         with:
           site-title: "My Docs"
 ```
