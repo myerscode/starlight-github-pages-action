@@ -4,8 +4,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-11-28
+### Bug Fixes
+- [`ec926ef`](https://github.com/myerscode/starlight-github-pages-action/commit/ec926ef98f7f753ad9a8b80e4aa9d6c6ec9921e2) - **action**: use README as home and fix .md links *(PR [#6](https://github.com/myerscode/starlight-github-pages-action/pull/6) by [@oniice](https://github.com/oniice))*
+
+
 ## [1.0.1] - 2026-11-28
 ### Bug Fixes
 - [`32aff8d`](https://github.com/myerscode/starlight-github-pages-action/commit/32aff8da010e016f35e649b1afdf38f9cd9dc56e) - **action**: add a default title to pages without one *(PR [#3](https://github.com/myerscode/starlight-github-pages-action/pull/3) by [@oniice](https://github.com/oniice))*
 
 [1.0.1]: https://github.com/myerscode/starlight-github-pages-action/compare/1.0.0...1.0.1
+[1.0.2]: https://github.com/myerscode/starlight-github-pages-action/compare/1.0.1...1.0.2
