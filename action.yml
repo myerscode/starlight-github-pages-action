@@ -223,8 +223,22 @@ runs:
           target_dir="src/content/docs/$(dirname "$rel_path")"
           mkdir -p "$target_dir"
           cp "$file" "$target_dir/"
+          "$ACTION_PATH/scripts/rewrite-links.sh" "$target_dir/$(basename "$file")" "" "$GITHUB_REPO_URL"
           "$ACTION_PATH/scripts/ensure-title.sh" "$target_dir/$(basename "$file")"
         done
+
+        # No home page in the content directory: use the repository README
+        if [ ! -f src/content/docs/index.md ] && [ ! -f src/content/docs/index.mdx ]; then
+          if [ -f "$GITHUB_WORKSPACE/README.md" ]; then
+            cp "$GITHUB_WORKSPACE/README.md" src/content/docs/index.md
+            "$ACTION_PATH/scripts/rewrite-links.sh" src/content/docs/index.md "$CONTENT_DIR" "$GITHUB_REPO_URL"
+            "$ACTION_PATH/scripts/ensure-title.sh" src/content/docs/index.md
+            echo "   ✓ No index page in $CONTENT_DIR, using README.md as the home page"
+          else
+            echo "❌ Error: no index.md in '$CONTENT_DIR' and no README.md to use as the home page"
+            exit 1
+          fi
+        fi
 
         # Copy non-markdown assets to public/assets
         if find "$GITHUB_WORKSPACE/$CONTENT_DIR" -type f ! \( -name "*.md" -o -name "*.mdx" \) | grep -q .; then

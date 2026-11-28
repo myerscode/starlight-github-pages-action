@@ -68,7 +68,7 @@ docs/
     └── configuration.md
 ```
 
-An `index.md` at the root of your content directory becomes the homepage. An `index.md` inside a subdirectory becomes that section's landing page.
+An `index.md` at the root of your content directory becomes the homepage (if there is none, the repository `README.md` is used). An `index.md` inside a subdirectory becomes that section's landing page.
 
 ## Frontmatter
 

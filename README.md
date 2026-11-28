@@ -112,7 +112,7 @@ See the [configuration guide](https://myerscode.github.io/starlight-github-pages
 
 ```
 docs/
-├── index.md              # Homepage (required)
+├── index.md              # Homepage (optional, the repo README.md is used if missing)
 ├── getting-started.md    # Top-level page
 ├── guides/               # Section
 │   ├── installation.md
@@ -218,7 +218,7 @@ permissions:
 If your org restricts enabling Pages from a workflow, enable it manually as well (Settings → Pages → Source: "GitHub Actions"), then re-run.
 
 **No pages generated**
-Make sure you have at least one `.md` or `.mdx` file in your content directory. An `index.md` is recommended for the homepage.
+Make sure you have at least one `.md` or `.mdx` file in your content directory. Without an `index.md`, the repository `README.md` becomes the homepage.
 
 ## License
 
