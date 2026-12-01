@@ -15,8 +15,8 @@ importers:
         specifier: 1.2.160
         version: 1.2.160
       '@myerscode/starlight-theme-yeti':
-        specifier: 1.3.0
-        version: 1.3.0(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 1.3.1
+        version: 1.3.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
@@ -530,8 +530,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@myerscode/starlight-theme-yeti@1.3.0':
-    resolution: {integrity: sha512-/X6gUScapxJ7pArt969QeRi2s8pvD+mLCL7cKAq0APTjnAt440H+E0J3HkInra5vDtcScrNozzWuSI89g+VGxg==}
+  '@myerscode/starlight-theme-yeti@1.3.1':
+    resolution: {integrity: sha512-Ru22BPs3/xj0iv8PKTk85PyGpXNLPstYoN8yJYcwCE4wSdePLDrHwbTsbiivjNVc7AbOAYnHYTR0gAeLtNrDBw==}
     peerDependencies:
       '@astrojs/starlight': '>=0.41.0'
       astro: ^7.0.0
@@ -2407,7 +2407,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@myerscode/starlight-theme-yeti@1.3.0(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
+  '@myerscode/starlight-theme-yeti@1.3.1(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))(vite@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@astrojs/starlight': 0.43.2(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1))
       '@astrojs/starlight-tailwind': 5.0.0(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@26.6.11)(jiti@2.7.0)(yaml@2.9.1)))(tailwindcss@4.3.5)
