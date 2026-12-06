@@ -229,7 +229,8 @@ runs:
           mkdir -p "$target_dir"
           cp "$file" "$target_dir/"
           "$ACTION_PATH/scripts/rewrite-links.sh" "$target_dir/$(basename "$file")" "" "$GITHUB_REPO_URL"
-          "$ACTION_PATH/scripts/ensure-title.sh" "$target_dir/$(basename "$file")"
+          case "$rel_path" in index.md|index.mdx) home_title="$SITE_TITLE" ;; *) home_title="" ;; esac
+          "$ACTION_PATH/scripts/ensure-title.sh" "$target_dir/$(basename "$file")" "$home_title"
         done
 
         # No home page in the content directory: use the repository README
@@ -237,7 +238,7 @@ runs:
           if [ -f "$GITHUB_WORKSPACE/README.md" ]; then
             cp "$GITHUB_WORKSPACE/README.md" src/content/docs/index.md
             "$ACTION_PATH/scripts/rewrite-links.sh" src/content/docs/index.md "$CONTENT_DIR" "$GITHUB_REPO_URL"
-            "$ACTION_PATH/scripts/ensure-title.sh" src/content/docs/index.md
+            "$ACTION_PATH/scripts/ensure-title.sh" src/content/docs/index.md "$SITE_TITLE"
             echo "   ✓ No index page in $CONTENT_DIR, using README.md as the home page"
           else
             echo "❌ Error: no index.md in '$CONTENT_DIR' and no README.md to use as the home page"
