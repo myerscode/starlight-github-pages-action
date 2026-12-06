@@ -15,6 +15,7 @@ description: "All configuration options for the action"
 | [`logo`](#logos) | Path to a custom logo file | No | auto-detected |
 | [`favicon`](#favicon) | Path to a custom favicon file | No | auto-detected |
 | [`changelog`](#changelog) | Render a styled changelog page from a Markdown file | No | `auto` |
+| [`license`](#license) | Render the licence as a page | No | `auto` |
 | [`palette`](#palette) | Theme colour palette | No | `yeti` |
 | [`sidebar`](#sidebar) | Sidebar navigation structure (YAML or JSON) | No | auto-generated |
 | [`social`](#social-links) | Social links in header (YAML or JSON) | No | GitHub link |
@@ -182,6 +183,18 @@ A changelog is never required — if no file is found, the site simply builds wi
 - A `changelog.md` (or `.mdx`) inside your content directory always takes precedence — it's published as a regular page instead, and the rendered version is skipped
 - With a custom [sidebar](#sidebar), the link is appended to the end by default. Add an entry pointing at it anywhere (`slug: changelog` or `link: /changelog/`) and the theme wires that entry to the page in place, keeping its position and label — handy for putting it in a specific group or giving it a custom name like "Release Notes"
 - Without a custom sidebar (auto-generated navigation), the link appears in the page footer instead, since there's no sidebar structure to add it to
+
+## License
+
+Renders your project's licence as a page at `/license/` and links it from the sidebar, the same way as the [changelog](#changelog). A plain-text `LICENSE` keeps its line breaks; a Markdown licence (`LICENSE.md`) is rendered as Markdown.
+
+| Value | Behaviour |
+|-------|-----------|
+| `auto` (default) | Looks for `LICENSE` (or `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `LICENCE.md`, `LICENCE.txt`, `license`, `license.md`, `COPYING`) in the repo root; silently skips if none exists |
+| `false` | No licence page |
+| `path/to/file` | Uses a specific file; warns and builds without a licence page if it doesn't exist |
+
+A `license.md` or `licence.md` inside your content directory takes precedence and is published as a regular page instead. Placement in a custom sidebar works like the changelog: add `slug: license` or `link: /license/` anywhere to choose its position and label.
 
 ## Logos
 

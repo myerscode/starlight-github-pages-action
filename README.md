@@ -93,6 +93,7 @@ That's it! Your documentation will be automatically built and deployed to GitHub
 | `logo` | Path to custom logo file (auto-detects `logo.svg`, `logo-light.svg`, `logo-dark.svg` in the content dir) | No | auto |
 | `favicon` | Path to custom favicon file (auto-detects `favicon.svg`/`.ico`/`.png` in the content dir) | No | auto |
 | `changelog` | Render a styled changelog page at `/changelog/`: `auto` picks up `CHANGELOG.md` from the repo root, `false` disables, or a path to a file | No | `auto` |
+| `license` | Render the licence as a page at `/license/`: `auto` picks up `LICENSE` (or `LICENSE.md`, `LICENCE`, `COPYING`, …) from the repo root, `false` disables, or a path to a file | No | `auto` |
 | `palette` | Theme colour palette: `yeti`, `black`, `blue`, `green`, `orange`, `purple`, `red`, `yellow` | No | `yeti` |
 | `sidebar` | Sidebar navigation structure in YAML or JSON (passed through to Starlight) | No | auto-generated |
 | `social` | Social links for the header in YAML or JSON | No | GitHub link |
