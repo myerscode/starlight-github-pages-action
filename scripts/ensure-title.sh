@@ -4,8 +4,9 @@
 # Starlight renders the title itself), otherwise the humanised filename.
 set -euo pipefail
 file="$1"
+fallback="${2:-}" # used instead of the humanised filename for the home page
 
-awk -v base="$(basename "$file")" '
+awk -v base="$(basename "$file")" -v fallback="$fallback" '
 function esc(s) { gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); return s }
 function humanise(n) {
   sub(/\.(md|mdx)$/, "", n); gsub(/[-_]+/, " ", n)
@@ -24,10 +25,10 @@ END {
   h1 = 0; title = ""
   for (i = start; i <= NR; i++) {
     if (lines[i] ~ /^[ \t]*$/) continue
-    if (lines[i] ~ /^# /) { h1 = i; title = substr(lines[i], 3); sub(/[ \t]+$/, "", title) }
+    if (lines[i] ~ /^# /) { h1 = i; title = substr(lines[i], 3); sub(/[ \t]+$/, "", title); sub(/^[ \t]+/, "", title) }
     break
   }
-  if (title == "") title = humanise(base)
+  if (title == "") title = (fallback != "" ? fallback : humanise(base))
 
   print "---"
   print "title: \"" esc(title) "\""
