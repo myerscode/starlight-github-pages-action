@@ -42,6 +42,10 @@ inputs:
     description: 'Render the licence as a page at /license/ (linked from the sidebar). Set to "false" to disable, or a path to a specific file. Defaults to auto-detecting LICENSE (or LICENSE.md, LICENCE, COPYING, ...) from repo root.'
     required: false
     default: 'auto'
+  version:
+    description: 'Version badge beside the site title, linked to the changelog page. "auto" shows the latest release from the changelog when one is rendered, "false" hides it, any other value is shown as given (e.g. "1.4.0").'
+    required: false
+    default: 'auto'
   palette:
     description: 'Theme colour palette: yeti (default), black, blue, green, orange, purple, red or yellow.'
     required: false
@@ -133,6 +137,7 @@ runs:
         LOGO: ${{ inputs.logo }}
         CHANGELOG: ${{ inputs.changelog }}
         LICENSE_INPUT: ${{ inputs.license }}
+        VERSION_INPUT: ${{ inputs.version }}
         PALETTE: ${{ inputs.palette }}
         SIDEBAR: ${{ inputs.sidebar }}
         SOCIAL: ${{ inputs.social }}
@@ -340,7 +345,7 @@ runs:
           cp "$GITHUB_WORKSPACE/astro.config.mjs" astro.config.mjs
           echo "   ✓ User config copied (takes precedence over action inputs)"
           echo "   ℹ️  Read process.env.STARLIGHT_SITE and STARLIGHT_BASE for correct paths; STARLIGHT_PALETTE and"
-          echo "      STARLIGHT_CHANGELOG/STARLIGHT_LICENSE are also available if you want those inputs applied"
+          echo "      STARLIGHT_CHANGELOG/STARLIGHT_LICENSE/STARLIGHT_VERSION are also available if you want those inputs applied"
         else
           echo "⚙️  Using default config template..."
         fi
@@ -358,6 +363,10 @@ runs:
         fi
         if [ -n "$LICENSE_SOURCE" ]; then
           export STARLIGHT_LICENSE="$LICENSE_SOURCE"
+        fi
+        STARLIGHT_VERSION=$("$ACTION_PATH/scripts/resolve-version.sh" "${VERSION_INPUT:-auto}" "$CHANGELOG_SOURCE")
+        if [ -n "$STARLIGHT_VERSION" ]; then
+          export STARLIGHT_VERSION
         fi
 
         if [ -n "$FAVICON" ]; then

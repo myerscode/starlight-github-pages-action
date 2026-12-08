@@ -34,6 +34,10 @@ const theme = {
   ...(process.env.STARLIGHT_LICENSE && {
     license: { file: process.env.STARLIGHT_LICENSE, showInFooter: !sidebar },
   }),
+  // "true" asks the theme to read the latest release from the changelog
+  ...(process.env.STARLIGHT_VERSION && {
+    version: process.env.STARLIGHT_VERSION === 'true' ? true : process.env.STARLIGHT_VERSION,
+  }),
   ...(headerLinks && { headerLinks }),
   ...(process.env.STARLIGHT_PAGE_ACTIONS && {
     pageActions: JSON.parse(process.env.STARLIGHT_PAGE_ACTIONS),
