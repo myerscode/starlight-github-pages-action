@@ -38,6 +38,10 @@ inputs:
     description: 'Render a styled changelog page at /changelog/ (linked from the sidebar). Set to "false" to disable, or a path to a specific file. Defaults to auto-detecting CHANGELOG.md from repo root.'
     required: false
     default: 'auto'
+  license:
+    description: 'Render the licence as a page at /license/ (linked from the sidebar). Set to "false" to disable, or a path to a specific file. Defaults to auto-detecting LICENSE (or LICENSE.md, LICENCE, COPYING, ...) from repo root.'
+    required: false
+    default: 'auto'
   palette:
     description: 'Theme colour palette: yeti (default), black, blue, green, orange, purple, red or yellow.'
     required: false
@@ -128,6 +132,7 @@ runs:
         FAVICON: ${{ inputs.favicon }}
         LOGO: ${{ inputs.logo }}
         CHANGELOG: ${{ inputs.changelog }}
+        LICENSE_INPUT: ${{ inputs.license }}
         PALETTE: ${{ inputs.palette }}
         SIDEBAR: ${{ inputs.sidebar }}
         SOCIAL: ${{ inputs.social }}
@@ -291,6 +296,12 @@ runs:
           fi
         fi
 
+        # Handle licence: rendered by the theme at /license/ (plain text or Markdown)
+        LICENSE_SOURCE=$("$ACTION_PATH/scripts/find-license.sh" "$GITHUB_WORKSPACE" "${LICENSE_INPUT:-auto}" src/content/docs)
+        if [ -n "$LICENSE_SOURCE" ]; then
+          echo "   ✓ License page from $(basename "$LICENSE_SOURCE")"
+        fi
+
         # Handle logo
         if [ -n "$LOGO" ] && [ -f "$GITHUB_WORKSPACE/$LOGO" ]; then
           cp "$GITHUB_WORKSPACE/$LOGO" src/assets/
@@ -329,7 +340,7 @@ runs:
           cp "$GITHUB_WORKSPACE/astro.config.mjs" astro.config.mjs
           echo "   ✓ User config copied (takes precedence over action inputs)"
           echo "   ℹ️  Read process.env.STARLIGHT_SITE and STARLIGHT_BASE for correct paths; STARLIGHT_PALETTE and"
-          echo "      STARLIGHT_CHANGELOG are also available if you want the palette/changelog inputs applied"
+          echo "      STARLIGHT_CHANGELOG/STARLIGHT_LICENSE are also available if you want those inputs applied"
         else
           echo "⚙️  Using default config template..."
         fi
@@ -344,6 +355,9 @@ runs:
         fi
         if [ -n "$CHANGELOG_SOURCE" ]; then
           export STARLIGHT_CHANGELOG="$CHANGELOG_SOURCE"
+        fi
+        if [ -n "$LICENSE_SOURCE" ]; then
+          export STARLIGHT_LICENSE="$LICENSE_SOURCE"
         fi
 
         if [ -n "$FAVICON" ]; then

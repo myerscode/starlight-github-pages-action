@@ -31,6 +31,9 @@ const theme = {
     // theme to wire the link into; with a custom sidebar it's already linked there.
     changelog: { file: process.env.STARLIGHT_CHANGELOG, showInFooter: !sidebar },
   }),
+  ...(process.env.STARLIGHT_LICENSE && {
+    license: { file: process.env.STARLIGHT_LICENSE, showInFooter: !sidebar },
+  }),
   ...(headerLinks && { headerLinks }),
   ...(process.env.STARLIGHT_PAGE_ACTIONS && {
     pageActions: JSON.parse(process.env.STARLIGHT_PAGE_ACTIONS),

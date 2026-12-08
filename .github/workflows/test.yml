@@ -1,0 +1,19 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Self-checks for the action's helper scripts (run with the runner's mawk, as the action does)
+      - name: Run script tests
+        run: for t in tests/*.sh; do echo "== $t"; bash "$t"; done
