@@ -16,6 +16,7 @@ description: "All configuration options for the action"
 | [`favicon`](#favicon) | Path to a custom favicon file | No | auto-detected |
 | [`changelog`](#changelog) | Render a styled changelog page from a Markdown file | No | `auto` |
 | [`license`](#license) | Render the licence as a page | No | `auto` |
+| [`version`](#version) | Version badge beside the site title | No | `auto` |
 | [`palette`](#palette) | Theme colour palette | No | `yeti` |
 | [`sidebar`](#sidebar) | Sidebar navigation structure (YAML or JSON) | No | auto-generated |
 | [`social`](#social-links) | Social links in header (YAML or JSON) | No | GitHub link |
@@ -195,6 +196,21 @@ Renders your project's licence as a page at `/license/` and links it from the si
 | `path/to/file` | Uses a specific file; warns and builds without a licence page if it doesn't exist |
 
 A `license.md` or `licence.md` inside your content directory takes precedence and is published as a regular page instead. Placement in a custom sidebar works like the changelog: add `slug: license` or `link: /license/` anywhere to choose its position and label.
+
+## Version
+
+Shows a small version badge beside the site title, linked to the [changelog](#changelog) page. It is hidden on phones, where the header has no room.
+
+| Value | Behaviour |
+|-------|-----------|
+| `auto` (default) | Shows the latest release from the changelog (the first `##` heading that is not `Unreleased`) when a changelog page is rendered; no badge otherwise |
+| `false` | No badge |
+| `1.4.0`, `v2.0.0`, `Beta`, … | Shown exactly as written |
+
+```yaml
+with:
+  version: "2.0.0"
+```
 
 ## Logos
 
