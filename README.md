@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/starlight-github-pages-action-banner-dark.png">
+  <img alt="starlight-github-pages-action" src="art/starlight-github-pages-action-banner-light.png">
+</picture>
+
 # Starlight GitHub Pages Action
 
 A GitHub Action that automatically builds and deploys [Starlight](https://starlight.astro.build/) documentation sites to GitHub Pages. Simply provide your Markdown content, and this action handles the entire Starlight setup, build, and deployment process.
